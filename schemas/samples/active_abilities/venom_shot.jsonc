@@ -1,0 +1,23 @@
+{
+    "$schema": "../../active_ability.schema.json",
+    "id": "elytrasoffire:venom_shot",
+    "display_name": { "text": "Venom Shot", "color": "white" },
+    "item": "minecraft:gray_dye",
+    "cooldown": 10,
+    "data": {
+        "duration": 3,
+        "range": 12,
+        "target": "raycast",
+        "effects": {
+            "sneak_use": [
+                {
+                    "effect_type": "elytrasoffire:potion",
+                    "potion_effect": {
+                        "id": "minecraft:wither",
+                        "amplifier": 2
+                    }
+                }
+            ]
+        }
+    }
+}

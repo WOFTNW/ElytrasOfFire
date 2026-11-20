@@ -1,0 +1,37 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/Godzilla1005/azurite-vtt/globals/resources/facets/_schemas/_common/_strings.json",
+    "anyOf": [
+        { "$ref": "#/$defs/namespace" },
+        { "$ref": "#/$defs/natural_case" },
+        { "$ref": "#/$defs/snake_case" }
+    ],
+    "$defs": {
+        "natural_case": { "type": "string", "minLength": 1, "pattern": "^.+$" },
+        "namespace": {
+            "type": "string",
+            "minLength": 3,
+            "allOf": [
+                { "pattern": "^[^:]+:[^:]+$" },
+                { "pattern": "^[a-z_-]+:[a-z_-]+$" }
+            ]
+        },
+        "minecraft_namespace": {
+            "pattern": "^minecraft:[^:0-9A-Z\\s]+$",
+            "$ref": "#/$defs/namespace"
+        },
+        "snake_case": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9_]+$"
+        },
+        "hex_code": {
+            "type": "string",
+            "minLength": 1,
+            "anyOf": [
+                { "pattern": "^#[0-9A-Fa-f]{6}$" },
+                { "pattern": "^#[0-9A-Fa-f]{8}$" }
+            ]
+        }
+    }
+}

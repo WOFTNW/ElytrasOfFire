@@ -1,0 +1,16 @@
+{
+    "id": "elytrasoffire:seawing",
+    "display_name": "SeaWing",
+    "attributes": [
+        {
+            "attribute_type": "potion",
+            "potion_effect": "minecraft:night_vision"
+        }
+    ],
+    "active_abilities": [
+        { "use": "elytrasoffire:tidal_wave" },
+        { "use": "elytrasoffire:oceans_blessing" },
+        { "use": "elytrasoffire:tail_flail" }
+    ],
+    "passive_abilities": []
+}

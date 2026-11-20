@@ -1,0 +1,24 @@
+{
+    "$schema": "../../active_ability.schema.json",
+    "id": "elytrasoffire:flame_breath",
+    "display_name": { "text": "Flame Breath", "color": "red" },
+    "item": "minecraft:gray_dye",
+    "activation_inputs": ["sneak", "use"],
+    "cooldown": 10,
+    "data": {
+        "range": 12,
+        "target": "raycast",
+        "effects": {
+            "sneak_use": [
+                { "effect_type": "elytrasoffire:ignite", "duration": 10 },
+                { "effect_type": "elytrasoffire:damage", "damage": 2.5 },
+                { "effect_type": "elytrasoffire:data", "remove_data": "eof:frostbite" },
+                {
+                    "effect_type": "elytrasoffire:data",
+                    "remove_data": "eof:frostbite",
+                    "target": "self"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "id",
+        "display_name",
+        "attributes",
+        "active_abilities",
+        "passive_abilities"
+    ],
+    "default": {
+        "id": "namespace:tribe_name",
+        "display_name": "Tribe Name",
+        "attributes": [],
+        "active_abilities": [],
+        "passive_abilities": []
+    },
+    "properties": {
+        "$schema": true,
+        "id": {
+            "description": "The tribe's ID. Must be a namespaced string.",
+            "default": "namespace:tribe_name",
+            "$ref": "./_common/_strings.json#/$defs/namespace"
+        },
+        "display_name": {
+            "description": "The display name of the tribe.",
+            "default": "Tribe Name",
+            "$ref": "./_common/_strings.json#/$defs/natural_case"
+        },
+        "attributes": {
+            "description": "A list of the tribe's attributes.",
+            "type": "array",
+            "default": [],
+            "items": { "$ref": "./attribute.schema.json" }
+        },
+        "passive_abilities": {
+            "description": "A list of the tribe's passive abilities",
+            "type": "array",
+            "default": [],
+            "items": { "$comment": "@TODO" }
+        },
+        "active_abilities": {
+            "description": "A list of the tribe's active abilities.",
+            "$ref": "#/$defs/active_abilities"
+        }
+    },
+    "$defs": {
+        "active_abilities": {
+            "description": "A list of the tribe's active abilities.",
+            "type": "array",
+            "default": [],
+            "items": {
+                "description": "A full ability definition or a reference to one.",
+                "oneOf": [
+                    { "$ref": "./active_ability.schema.json" },
+                    { "$ref": "#/$defs/active_ability_reference" }
+                ]
+            }
+        },
+        "active_ability_reference": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["use"],
+            "properties": {
+                "use": {
+                    "description": "The ID of an active ability defined elsewhere.",
+                    "$ref": "./_common/_strings.json#/$defs/namespace"
+                }
+            }
+        }
+    }
+}
