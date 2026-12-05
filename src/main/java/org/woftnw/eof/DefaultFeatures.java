@@ -142,7 +142,11 @@ public class DefaultFeatures {
 	public static @NonNull Tribe getSkyWingTribe() {
 		final Tribe tribe = new Tribe("SkyWing", NamedTextColor.DARK_RED);
 
-		// TODO: Add attributes
+		final Attribute speed = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.MOVEMENT_SPEED, ElytrasOfFire.getPlugin(), 0.6, AttributeModifier.Operation.ADD_SCALAR);
+		final Attribute strength = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.ATTACK_DAMAGE, ElytrasOfFire.getPlugin(), 3.0, AttributeModifier.Operation.ADD_NUMBER);
+
+		tribe.addAttribute(speed);
+		tribe.addAttribute(strength);
 
 		// TODO: Add abilities
 
