@@ -34,7 +34,11 @@ public class DefaultFeatures {
 	public static @NonNull Tribe getLeafWingTribe() {
 		final Tribe tribe = new Tribe("LeafWing", NamedTextColor.DARK_GREEN);
 
-		// TODO: Add attributes
+		final Attribute speed = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.MOVEMENT_SPEED, ElytrasOfFire.getPlugin(), 0.2, AttributeModifier.Operation.ADD_SCALAR);
+		final Attribute strength = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.ATTACK_DAMAGE, ElytrasOfFire.getPlugin(), 3.0, AttributeModifier.Operation.ADD_NUMBER);
+
+		tribe.addAttribute(speed);
+		tribe.addAttribute(strength);
 
 		// TODO: Add abilities
 
