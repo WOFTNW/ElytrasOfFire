@@ -3,9 +3,13 @@ package org.woftnw.eof;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.jspecify.annotations.NonNull;
 import org.woftnw.eof.attribute.Attribute;
 import org.woftnw.eof.attribute.AttributeModifierAttribute;
+import org.woftnw.eof.attribute.PotionEffectAttribute;
 
 public class DefaultFeatures {
 	public static @NonNull Tribe getHiveWingTribe() {
@@ -66,7 +70,15 @@ public class DefaultFeatures {
 	public static @NonNull Tribe getNightWingTribe() {
 		final Tribe tribe = new Tribe("NightWing", NamedTextColor.DARK_PURPLE);
 
-		// TODO: Add attributes
+		final Attribute speed = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.MOVEMENT_SPEED, ElytrasOfFire.getPlugin(), 0.2, AttributeModifier.Operation.ADD_SCALAR);
+		final Attribute strength = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.ATTACK_DAMAGE, ElytrasOfFire.getPlugin(), 3.0, AttributeModifier.Operation.ADD_NUMBER);
+		final Attribute nightVision = new PotionEffectAttribute(new PotionEffect(PotionEffectType.NIGHT_VISION, 30 * 20, 0, true, false, false));
+		final Attribute invisibility = new PotionEffectAttribute(new PotionEffect(PotionEffectType.INVISIBILITY, 10 * 20, 0, true, false, false), Player::isSneaking);
+
+		tribe.addAttribute(strength);
+		tribe.addAttribute(speed);
+		tribe.addAttribute(nightVision);
+		tribe.addAttribute(invisibility);
 
 		// TODO: Add abilities
 
