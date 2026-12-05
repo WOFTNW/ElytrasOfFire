@@ -114,7 +114,13 @@ public class DefaultFeatures {
 	public static @NonNull Tribe getSeaWingTribe() {
 		final Tribe tribe = new Tribe("SeaWing", NamedTextColor.BLUE);
 
-		// TODO: Add attributes
+		final Attribute nightVision = new PotionEffectAttribute(new PotionEffect(PotionEffectType.NIGHT_VISION, 30 * 20, 0, true, false, false));
+		final Attribute conduitPower = new PotionEffectAttribute(new PotionEffect(PotionEffectType.CONDUIT_POWER, 3 * 20, 0, true, false, false));
+		final Attribute speed = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.MOVEMENT_SPEED, ElytrasOfFire.getPlugin(), 0.4, AttributeModifier.Operation.ADD_SCALAR, Player::isSwimming);
+
+		tribe.addAttribute(nightVision);
+		tribe.addAttribute(conduitPower);
+		tribe.addAttribute(speed);
 
 		// TODO: Add abilities
 
