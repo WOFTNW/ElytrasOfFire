@@ -13,15 +13,13 @@ import java.util.List;
  */
 public class Tribe {
 	private final String TRIBE_NAME;
-	private final String SIMPLE_NAME;
 	private final TextColor COLOR;
 
 	private final ArrayList<Attribute> ATTRIBUTES;
 	private final ArrayList<Ability> ABILITIES;
 
-	public Tribe(String tribeName, String simpleName, TextColor color) {
+	public Tribe(String tribeName, TextColor color) {
 		TRIBE_NAME = tribeName;
-		SIMPLE_NAME = simpleName;
 		COLOR = color;
 		ATTRIBUTES = new ArrayList<>();
 		ABILITIES = new ArrayList<>();
@@ -39,17 +37,6 @@ public class Tribe {
 	}
 
 	/**
-	 * Get the simple name of the tribe.
-	 * <p>
-	 * Example: <code>MUDWING.getSimpleName() // "Mud"</code>
-	 *
-	 * @return The simple name.
-	 */
-	public String getSimpleName() {
-		return SIMPLE_NAME;
-	}
-
-	/**
 	 * Get the text color of a tribe to be used in a {@link net.kyori.adventure.text.TextComponent}.
 	 *
 	 * @return The {@link TextColor} of the tribe.
@@ -64,7 +51,7 @@ public class Tribe {
 	 * @return The value for the PDC.
 	 */
 	public String getPDCValue() {
-		return getSimpleName();
+		return getTribeName();
 	}
 
 	/**
