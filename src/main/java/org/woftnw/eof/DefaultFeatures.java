@@ -1,13 +1,18 @@
 package org.woftnw.eof;
 
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.attribute.AttributeModifier;
 import org.jspecify.annotations.NonNull;
+import org.woftnw.eof.attribute.Attribute;
+import org.woftnw.eof.attribute.AttributeModifierAttribute;
 
 public class DefaultFeatures {
 	public static @NonNull Tribe getHiveWingTribe() {
 		final Tribe tribe = new Tribe("HiveWing", NamedTextColor.GOLD);
 
-		// TODO: Add attributes
+		final Attribute strength = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.ATTACK_DAMAGE, ElytrasOfFire.getPlugin(), 6.0, AttributeModifier.Operation.ADD_NUMBER);
+
+		tribe.addAttribute(strength);
 
 		// TODO: Add abilities
 
