@@ -35,40 +35,16 @@ public class ElytrasOfFire extends JavaPlugin {
 		tribeManager = new TribeManager();
 		dialogManager = new DialogManager();
 
-		Tribe tribe1 = new Tribe(
-				"Tribe1",
-				"Tribe1",
-				NamedTextColor.GRAY
-		);
-
-		ActiveAbility ability1 = new ActiveAbility(
-				this,
-				new NamespacedKey(this, "ability1"),
-				Component.text("Ability 1"),
-				new AbilityEffect[0],
-				Material.WHITE_DYE,
-				null,
-				tribe1,
-				Activation.USE,
-				0
-		);
-
-		ActiveAbility ability2 = new ActiveAbility(
-				this,
-				new NamespacedKey(this, "ability2"),
-				Component.text("Ability 2"),
-				new AbilityEffect[0],
-				Material.GRAY_DYE,
-				null,
-				tribe1,
-				Activation.MELEE,
-				0
-		);
-
-		tribe1.addAbility(ability1);
-		tribe1.addAbility(ability2);
-
-		tribeManager.register(tribe1);
+		tribeManager.register(DefaultFeatures.getHiveWingTribe());
+		tribeManager.register(DefaultFeatures.getIceWingTribe());
+		tribeManager.register(DefaultFeatures.getLeafWingTribe());
+		tribeManager.register(DefaultFeatures.getMudWingTribe());
+		tribeManager.register(DefaultFeatures.getNightWingTribe());
+		tribeManager.register(DefaultFeatures.getRainWingTribe());
+		tribeManager.register(DefaultFeatures.getSandWingTribe());
+		tribeManager.register(DefaultFeatures.getSeaWingTribe());
+		tribeManager.register(DefaultFeatures.getSilkWingTribe());
+		tribeManager.register(DefaultFeatures.getSkyWingTribe());
 
 		// Register commands
 		this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
