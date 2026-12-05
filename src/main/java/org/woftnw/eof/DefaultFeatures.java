@@ -88,7 +88,9 @@ public class DefaultFeatures {
 	public static @NonNull Tribe getRainWingTribe() {
 		final Tribe tribe = new Tribe("RainWing", NamedTextColor.GREEN);
 
-		// TODO: Add attributes
+		final Attribute speed = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.MOVEMENT_SPEED, ElytrasOfFire.getPlugin(), 0.4, AttributeModifier.Operation.ADD_SCALAR);
+
+		tribe.addAttribute(speed);
 
 		// TODO: Add abilities
 
