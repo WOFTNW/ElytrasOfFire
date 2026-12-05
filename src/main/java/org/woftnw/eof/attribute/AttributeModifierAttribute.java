@@ -4,6 +4,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.woftnw.eof.ElytrasOfFire;
@@ -30,7 +31,7 @@ public class AttributeModifierAttribute extends Attribute {
 	 */
 	public AttributeModifierAttribute(
 			org.bukkit.attribute.@NonNull Attribute attributeType,
-			ElytrasOfFire plugin,
+			JavaPlugin plugin,
 			double amount,
 			AttributeModifier.Operation operation,
 			@Nullable Predicate<Player> predicate,
