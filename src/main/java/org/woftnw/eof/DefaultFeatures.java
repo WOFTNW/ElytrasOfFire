@@ -22,7 +22,9 @@ public class DefaultFeatures {
 	public static @NonNull Tribe getIceWingTribe() {
 		final Tribe tribe = new Tribe("IceWing", NamedTextColor.AQUA);
 
-		// TODO: Add attributes
+		final Attribute strength = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.ATTACK_DAMAGE, ElytrasOfFire.getPlugin(), 6.0, AttributeModifier.Operation.ADD_NUMBER);
+
+		tribe.addAttribute(strength);
 
 		// TODO: Add abilities
 
