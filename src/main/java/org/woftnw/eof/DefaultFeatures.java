@@ -130,7 +130,9 @@ public class DefaultFeatures {
 	public static @NonNull Tribe getSilkWingTribe() {
 		final Tribe tribe = new Tribe("SilkWing", NamedTextColor.LIGHT_PURPLE);
 
-		// TODO: Add attributes
+		final Attribute speed = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.MOVEMENT_SPEED, ElytrasOfFire.getPlugin(), 0.4, AttributeModifier.Operation.ADD_SCALAR);
+
+		tribe.addAttribute(speed);
 
 		// TODO: Add abilities
 
