@@ -2,6 +2,7 @@ package org.woftnw.eof;
 
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.entity.Entity;
 import org.jspecify.annotations.NonNull;
 import org.woftnw.eof.attribute.Attribute;
 import org.woftnw.eof.attribute.AttributeModifierAttribute;
@@ -49,7 +50,13 @@ public class DefaultFeatures {
 	public static @NonNull Tribe getMudWingTribe() {
 		final Tribe tribe = new Tribe("MudWing", NamedTextColor.RED);
 
-		// TODO: Add attributes
+		final Attribute strength = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.ATTACK_DAMAGE, ElytrasOfFire.getPlugin(), 6.0, AttributeModifier.Operation.ADD_NUMBER);
+		final Attribute speed = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.MOVEMENT_SPEED, ElytrasOfFire.getPlugin(), 0.2, AttributeModifier.Operation.ADD_SCALAR, Entity::isUnderWater);
+		final Attribute holdBreath = new AttributeModifierAttribute(org.bukkit.attribute.Attribute.OXYGEN_BONUS, ElytrasOfFire.getPlugin(), 9, AttributeModifier.Operation.ADD_NUMBER, Entity::isUnderWater);
+
+		tribe.addAttribute(strength);
+		tribe.addAttribute(speed);
+		tribe.addAttribute(holdBreath);
 
 		// TODO: Add abilities
 
