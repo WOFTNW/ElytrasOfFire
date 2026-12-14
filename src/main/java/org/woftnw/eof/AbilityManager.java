@@ -173,8 +173,15 @@ public class AbilityManager implements Listener {
 		//  inventory is not.
 		if (DialogManager.isAbilitySlotMenu(event.getView())) return;
 
+		final int HOTBAR_BUTTON = event.getHotbarButton();
+		final ItemStack HOTBAR_ITEM = HOTBAR_BUTTON < 0 ? null : PLAYER.getInventory().getItem(HOTBAR_BUTTON);
+
 		for (final Ability ABILITY : ABILITIES) {
 			if (!(ABILITY instanceof ActiveAbility ability)) continue;
+			if (HOTBAR_ITEM != null && ability.getActivationItem().equals(HOTBAR_ITEM)) {
+				event.setCancelled(true);
+				return;
+			}
 			if (!ability.getActivationItem().equals(ITEM)) continue;
 			event.setCancelled(true);
 
